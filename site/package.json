@@ -8,7 +8,8 @@
     "build:cache": "node scripts/build-content-cache.mjs",
     "build:search": "node scripts/build-search-index.mjs",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.10",
