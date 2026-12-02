@@ -12,6 +12,8 @@
  * Falls back to simple regex parsing if LLM is unavailable.
  */
 
+import { fetchAnthropic } from "./anthropic"
+
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface ParsedTask {
@@ -201,7 +203,7 @@ async function llmParse(
   if (!key) return null
 
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const res = await fetchAnthropic({
       method: "POST",
       headers: {
         "Content-Type": "application/json",

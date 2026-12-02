@@ -9,7 +9,8 @@
     "build:search": "node scripts/build-search-index.mjs",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:paid-limits": "node --import ./scripts/paid-limits/register.mjs scripts/check-paid-limits.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.10",

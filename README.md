@@ -48,8 +48,9 @@ Required:
 - `NEXTAUTH_SECRET` — run `openssl rand -base64 32` to generate
 - `NEXTAUTH_URL` — `http://localhost:3000` for local dev
 - `AUTH_GOOGLE_ID` + `AUTH_GOOGLE_SECRET` — from Google Cloud Console (OAuth 2.0 credentials)
-- `ALLOWED_EMAIL` — your Google account email (only this email can log in)
+- `ALLOWED_EMAIL` — your Google account email (only this email can log in; if unset, nobody can)
 - `ANTHROPIC_API_KEY` — from console.anthropic.com. Used for Command tab classification. **Claude Code users already have this — no additional setup needed.**
+- `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` — a free Upstash Redis database. Counts Anthropic calls per day; without it the AI features refuse to run. `ANTHROPIC_DAILY_CALLS` (default 300) sets the cap.
 - `GITHUB_REPO` — `yourname/digital-brain` (your fork)
 
 Optional (enables Tasks and Command tab task creation):

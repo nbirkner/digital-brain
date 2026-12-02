@@ -10,11 +10,9 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async signIn({ user }) {
-      const allowedEmail = process.env.ALLOWED_EMAIL
-      if (allowedEmail && user.email !== allowedEmail) {
-        return false
-      }
-      return true
+      // No ALLOWED_EMAIL means nobody signs in, not everybody.
+      const allowedEmail = process.env.ALLOWED_EMAIL?.trim().toLowerCase()
+      return Boolean(allowedEmail) && user.email?.toLowerCase() === allowedEmail
     },
   },
   pages: {

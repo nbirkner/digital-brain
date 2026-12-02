@@ -13,6 +13,7 @@
  */
 
 import { getFile, type FileChange } from "./github"
+import { fetchAnthropic } from "./anthropic"
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -89,7 +90,7 @@ function findTripTarget(text: string): (typeof TRIPS)[0] | null {
 async function claudeChat(systemPrompt: string, userMessage: string, maxTokens: number): Promise<string> {
   const key = process.env.ANTHROPIC_API_KEY
   if (!key) return ""
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  const res = await fetchAnthropic({
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -115,7 +116,7 @@ async function extractImageText(base64: string, mimeType: string): Promise<strin
   if (!key) return "[image attached — text extraction unavailable without ANTHROPIC_API_KEY]"
 
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const res = await fetchAnthropic({
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -15,6 +15,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { getFile, batchCommit } from "@/lib/github"
 import { routeCapture } from "@/lib/capture-router"
 import { requireAuth } from "@/lib/require-auth"
+import { fetchAnthropic } from "@/lib/anthropic"
 
 export const maxDuration = 30
 
@@ -26,7 +27,7 @@ export const maxDuration = 30
 async function claudeChat(systemPrompt: string, userMessage: string): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY not set")
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  const res = await fetchAnthropic({
     method: "POST",
     headers: {
       "Content-Type": "application/json",
